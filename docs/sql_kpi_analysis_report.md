@@ -6,7 +6,7 @@ This report presents the key business performance indicators calculated using SQ
 ## 2. Key Performance Indicators
 
 | KPI | Result |
-|---|---:|
+|---|---:| 
 | Total Sales | 12,642,501.90 |
 | Total Profit | 1,467,457.29 |
 | Total Orders | 25,035 |
