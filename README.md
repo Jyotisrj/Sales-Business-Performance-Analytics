@@ -2,7 +2,7 @@
  
 An end-to-end sales and business performance analytics project using Python, SQL and Power BI.
 
-## Project Overview
+## Project Overview 
 
 This project analyzes the Global Superstore dataset to understand sales performance, profitability, product trends, customer segments and regional performance. The goal is to generate meaningful business insights and develop an interactive Power BI dashboard.
 
