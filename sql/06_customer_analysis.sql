@@ -201,3 +201,26 @@ SELECT
     COUNT(*) AS orders_in_multiple_segments
 FROM OrderSegment
 WHERE segment_count > 1;
+
+-- Check the extra order counts, including orders with a missing segment.
+
+WITH OrderSegment AS
+(
+    SELECT
+        order_id,
+        COUNT(DISTINCT segment) AS non_null_segment_count,
+        MAX(CASE WHEN segment IS NULL THEN 1 ELSE 0 END) AS has_null_segment
+    FROM dbo.Global_Superstore_cleaned
+    GROUP BY order_id
+)
+SELECT
+    SUM(
+        CASE
+            WHEN non_null_segment_count + has_null_segment > 1
+            THEN non_null_segment_count + has_null_segment - 1
+            ELSE 0
+        END
+    ) AS total_extra_segment_order_counts,
+
+    SUM(has_null_segment) AS orders_with_null_segment
+FROM OrderSegment;
